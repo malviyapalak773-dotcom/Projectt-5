@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Mini E-Commerce Shop with dynamic product catalog, interactive shopping cart, delivery threshold rules, localStorage persistence, and demo checkout preview."
+  >
+  <title>StudyDesk Corner | Mini E-Commerce Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="shop-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">SD</span>
+        <div>
+          <h1 class="shop-title">StudyDesk Corner</h1>
+          <p class="shop-tagline">Curated stationery &amp; workspace essentials</p>
+        </div>
+      </div>
+
+      <a href="#cart-section" class="cart-pill" aria-label="Jump to shopping cart">
+        <span>Cart</span>
+        <span id="header-cart-count" class="cart-count-badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container shop-layout">
+    <!-- Product Catalog Section (Populated Dynamically from JS) -->
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="catalog-heading">Product Catalog</h2>
+          <p class="section-sub">Free delivery on orders of ₹500 or more.</p>
+        </div>
+
+        <div id="category-filters" class="category-filters" role="group" aria-label="Filter by category">
+          <button type="button" class="cat-btn is-active" data-category="All" aria-pressed="true">All</button>
+          <button type="button" class="cat-btn" data-category="Stationery" aria-pressed="false">Stationery</button>
+          <button type="button" class="cat-btn" data-category="Desk Gear" aria-pressed="false">Desk Gear</button>
+          <button type="button" class="cat-btn" data-category="Tech Accessories" aria-pressed="false">Tech Accessories</button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <!-- Shopping Cart Section -->
+    <section id="cart-section" class="cart-section" aria-labelledby="cart-heading">
+      <div class="cart-panel">
+        <div class="cart-head">
+          <h2 id="cart-heading">Your Cart</h2>
+          <span id="cart-items-label" class="cart-items-label">0 items</span>
+        </div>
+
+        <p id="cart-feedback" class="cart-feedback" role="status" aria-live="polite" hidden></p>
+
+        <div id="empty-cart" class="empty-cart">
+          <p class="empty-cart-title">Your shopping cart is empty.</p>
+          <p class="empty-cart-sub">Add any item from the catalog to get started.</p>
+        </div>
+
+        <div id="cart-table-wrap" class="cart-table-wrap" hidden>
+          <table class="cart-table" aria-label="Shopping cart items">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Total</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-summary">
+          <p id="delivery-hint" class="delivery-hint">Add items worth ₹500 for free delivery.</p>
+
+          <dl class="summary-rows">
+            <div class="summary-row">
+              <dt>Subtotal</dt>
+              <dd id="summary-subtotal">₹0.00</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Delivery Fee</dt>
+              <dd id="summary-delivery">₹0.00</dd>
+            </div>
+            <div class="summary-row summary-total">
+              <dt>Grand Total</dt>
+              <dd id="summary-total">₹0.00</dd>
+            </div>
+          </dl>
+
+          <button type="button" id="checkout-btn" class="checkout-btn" disabled>
+            Checkout Preview
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Demo Checkout Preview Modal -->
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <div>
+          <p class="demo-badge">Demonstration Only &middot; No Payment Taken</p>
+          <h2 id="dialog-title">Order Summary Preview</h2>
+        </div>
+        <button type="button" id="close-dialog-x" class="dialog-close-x" aria-label="Close checkout preview">
+          &times;
+        </button>
+      </div>
+
+      <p class="dialog-disclaimer">
+        This is a frontend demonstration preview. No real payment, billing, or card details are
+        collected or processed.
+      </p>
+
+      <ul id="dialog-items" class="dialog-items"></ul>
+
+      <dl class="summary-rows dialog-totals">
+        <div class="summary-row">
+          <dt>Subtotal</dt>
+          <dd id="dialog-subtotal">₹0.00</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Delivery Fee</dt>
+          <dd id="dialog-delivery">₹0.00</dd>
+        </div>
+        <div class="summary-row summary-total">
+          <dt>Grand Total</dt>
+          <dd id="dialog-total">₹0.00</dd>
+        </div>
+      </dl>
+
+      <div class="dialog-actions">
+        <button type="button" id="close-dialog-btn" class="btn-outline">Continue Shopping</button>
+        <button type="button" id="confirm-demo-btn" class="btn-solid">Confirm Demo Order</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="shop-footer">
+    <div class="container">
+      <p>StudyDesk Corner &middot; Demonstration Mini E-Commerce Store (INR)</p>
+    </div>
+  </footer>
+</body>
+</html>
